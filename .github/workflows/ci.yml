@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate SKILL.md frontmatter and Uzbek Unicode normalizer
+        run: |
+          python3 -c '
+          import glob, subprocess
+          skills = glob.glob("skills/*/SKILL.md")
+          assert len(skills) >= 4, "Expected at least 4 skills"
+          for s in skills:
+              txt = open(s, encoding="utf-8").read()
+              assert txt.startswith("---\nname:"), f"Missing frontmatter in {s}"
+          out = subprocess.check_output(
+              ["python3", "skills/uzbek-latin-editorial/scripts/normalize_uzbek_latin.py"],
+              input="O\x27zbekistonda ma\x27lumotlar va g\x27oyalar @handle".encode("utf-8")
+          ).decode("utf-8")
+          assert "\u02bb" in out and "\u02bc" in out and "@handle" in out, f"Unexpected output: {out}"
+          print("All SKILL.md files and Uzbek normalizer tests passed!")
+          '

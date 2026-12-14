@@ -1,3 +1,5 @@
+[![CI](https://github.com/maksudoliymajlis-alt/claude-studio-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/maksudoliymajlis-alt/claude-studio-skills/actions/workflows/ci.yml)
+
 # claude-studio-skills — Production Agent Skills (`SKILL.md`) for Motion Video, Spatial UI, Legal Compliance & Uzbek NLP
 
 Open-source collection of modular **`SKILL.md` agent skills** and deterministic Python helper scripts built for **Claude Code**, **Google Antigravity**, and **OpenAI Codex**.
