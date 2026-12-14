@@ -14,7 +14,7 @@ Open-source collection of modular **`SKILL.md` agent skills** and deterministic 
 ## One-Command Installation (Claude Code & Antigravity)
 
 ```bash
-git clone https://github.com/<your-username>/claude-studio-skills.git
+git clone https://github.com/maksudoliymajlis-alt/claude-studio-skills.git
 cd claude-studio-skills
 ./install.sh
 ```
